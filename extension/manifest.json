@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Mowen Publisher",
+  "version": "0.1.0",
+  "description": "Markdown → 墨问笔记，一键发布",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://open.mowen.cn/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+  "options_page": "options.html",
+  "web_accessible_resources": [{
+    "resources": ["mowen.wasm"],
+    "matches": ["<all_urls>"]
+  }]
+}

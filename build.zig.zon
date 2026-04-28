@@ -1,0 +1,23 @@
+.{
+    .name = .mowen_wasm,
+    .version = "0.1.0",
+    .fingerprint = 0x3b036adafd34e4dd,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .@"mowen-parser" = .{
+            .url = "https://github.com/ohmycli/mowen-parser/archive/d3e064626f8aededa5c6563ae761df1d527ebdad.tar.gz",
+            .hash = "mowen_parser-0.1.0-hsOmjMWWAABt5vRetFhoYmGhUSG7xqlJGLTqxjaNPZgE",
+        },
+        .@"zig-release" = .{
+            .url = "https://github.com/topaihub/zig-release/archive/b4aaef15780d5c317b63f4fcff920c02190c836d.tar.gz",
+            .hash = "zig_release-0.1.0-nnPfHfQ5AACmR5zqN55Wikfu32Z0xGuVAySWNJtpQVeF",
+        },
+    },
+    .paths = .{
+        "README.md",
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "js",
+    },
+}

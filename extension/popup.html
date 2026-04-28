@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 500px; padding: 16px; font-family: system-ui; font-size: 14px; }
+    .editor { display: flex; gap: 12px; }
+    .editor textarea { flex: 1; height: 220px; font-family: monospace; font-size: 13px; resize: vertical; }
+    .editor .preview { flex: 1; height: 220px; overflow: auto; border: 1px solid #ddd; border-radius: 4px; padding: 8px; font-size: 13px; }
+    .preview h1 { font-size: 1.4em; margin: 0.3em 0; }
+    .preview h2 { font-size: 1.2em; margin: 0.3em 0; }
+    .preview p { margin: 0.4em 0; }
+    .preview img { max-width: 100%; border-radius: 4px; }
+    .preview figure { margin: 0.5em 0; text-align: center; }
+    .preview figcaption { font-size: 11px; color: #888; }
+    .preview blockquote { border-left: 3px solid #ddd; margin: 0.5em 0; padding: 4px 12px; color: #555; }
+    .preview pre { background: #f5f5f5; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+    .preview a { color: #1a73e8; }
+    .preview hr { border: none; border-top: 1px solid #ddd; margin: 0.5em 0; }
+    .preview .empty { color: #aaa; font-style: italic; }
+    button { width: 100%; padding: 10px; font-size: 15px; cursor: pointer; margin: 8px 0;
+             background: #1a73e8; color: white; border: none; border-radius: 6px; }
+    button:hover { background: #1557b0; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    .status { padding: 8px; margin: 8px 0; border-radius: 4px; font-size: 13px; display: none; }
+    .status.success { display: block; background: #e6f4ea; color: #1e7e34; }
+    .status.error { display: block; background: #fce8e6; color: #c5221f; }
+    .status.info { display: block; background: #e8f0fe; color: #1a73e8; }
+    input[type="text"] { width: 100%; padding: 6px; margin: 4px 0 8px; box-sizing: border-box; }
+    label { font-weight: 600; font-size: 13px; }
+    .tags { font-size: 12px; color: #666; }
+    .footer { margin-top: 12px; font-size: 12px; color: #999; text-align: center; }
+    .footer a { color: #1a73e8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h3 style="margin:0 0 12px">📝 Mowen Publisher</h3>
+
+  <div id="status" class="status"></div>
+
+  <label>Markdown 内容（左侧编辑，右侧实时预览）</label>
+  <div class="editor">
+    <textarea id="markdown" placeholder="# 标题&#10;&#10;正文内容...&#10;&#10;![图片](https://example.com/photo.jpg)"></textarea>
+    <div class="preview" id="preview"><span class="empty">输入 Markdown 后实时预览...</span></div>
+  </div>
+
+  <label>标签 <span class="tags">（逗号分隔）</span></label>
+  <input type="text" id="tags" placeholder="技术,笔记">
+
+  <label><input type="checkbox" id="autoPublish"> 自动发布</label>
+
+  <button id="publishBtn">发布到墨问</button>
+
+  <div class="footer">
+    <a href="#" id="openOptions">⚙️ 设置 API Key</a> &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://github.com/ohmycli/mowen-cli" target="_blank">GitHub</a>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
