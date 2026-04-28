@@ -1,0 +1,33 @@
+name: Publish Extension
+
+on:
+  push:
+    tags: ['ext-v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Zig 0.16.0
+      uses: mlugg/setup-zig@v2
+      with:
+        version: 0.16.0
+
+    - name: Build WASM
+      run: |
+        zig build
+        cp zig-out/bin/mowen.wasm extension/
+
+    - name: Package extension
+      run: cd extension && zip -r ../mowen-extension.zip .
+
+    - name: Upload to Chrome Web Store
+      uses: nicolo-ribaudo/chws-upload@v0.3
+      with:
+        extension-id: ${{ secrets.CHROME_EXTENSION_ID }}
+        client-id: ${{ secrets.CHROME_CLIENT_ID }}
+        client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
+        refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}
+        zip-path: mowen-extension.zip
